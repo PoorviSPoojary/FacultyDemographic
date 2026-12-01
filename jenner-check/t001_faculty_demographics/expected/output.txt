@@ -1,0 +1,254 @@
+                                              NMAM INSTITUTE OF TECHNOLOGY                                             1
+                                                  FACULTY DEMOGRAPHICS
+                                          TABLE1 DEPARTMENT WISE FACULTY LIST
+                                             DEPT:BIOTECHNOLOGY ENGINEERING
+
+         staff_                                                                           date of
+  Obs      id      name                         cadre                  qualification      joining    experience(years)
+
+   1      1001     DR. ASHA RAO                 Professor                   PHD         12AUG2008            18
+   2      1002     MR. RAVI SHETTY              Associate_professor         PG          01JUL2012            12
+
+                                                   The Jenner System                                                   2
+
+
+
+                                           DEPT:COMPUTER SCIENCE ENGINEERING
+
+         staff_                                                                           date of
+  Obs      id      name                         cadre                  qualification      joining    experience(years)
+
+   3      1003     DR. MEENA PAI                Professor                   PHD         10JUN2005            20
+   4      1004     MR. KIRAN NAYAK              Assistant_professor         PG          05AUG2016             8
+
+                                                   The Jenner System                                                   3
+
+
+
+
+                                                 DEPT:CIVIL ENGINEERING
+
+         staff_                                                                           date of
+  Obs      id      name                         cadre                  qualification      joining    experience(years)
+
+   5      1006     DR. SURESH KAMATH            Professor                   PHD         01JUN2002            23
+   6      1005     MS. DIVYA HEGDE              Assistant_professor         PG          14JUL2018             6
+
+                                                   The Jenner System                                                   4
+
+
+
+
+
+                                     DEPT:ELECTRONICS AND COMMUNICATION ENGINEERING
+
+         staff_                                                                           date of
+  Obs      id      name                         cadre                  qualification      joining    experience(years)
+
+   7      1007     DR. LATA BHAT                Associate_professor         PHD         20JUL2010            14
+   8      1008     MR. ARUN KINI                Assistant_professor         PG          03AUG2017             7
+
+                                                   The Jenner System                                                   5
+
+
+
+
+
+
+                                              DEPT:MECHANICAL ENGINEERING
+
+         staff_                                                                           date of
+  Obs      id      name                         cadre                  qualification      joining    experience(years)
+
+    9     1010     DR. VIJAY ACHARYA            Professor                   PHD         02JAN2004            21
+   10     1009     MS. NISHA RAI                Assistant_professor         PG          16JUL2019             5
+
+                                          TABLE2 SUMMARY STATISTICS OF FACULTY                                         6
+                                                  GENDER DISTRIBUTION
+
+                                            gender    Frequency    Percent
+                                            -------------------------------
+                                            F                 5     50.00
+                                            M                 5     50.00
+                                  TABLE3 DEPARTMENT WISE AVERAGE EXPERIENCE OF FACULTY                                 7
+
+                                             Analysis Variable : total_exp
+
+                                                  dept            Mean
+                                                  --------------------
+                                                  BTE       15.0000000
+
+                                                  CSE       14.0000000
+
+                                                  CVE       14.5000000
+
+                                                  ECE       10.5000000
+
+                                                  MEC       13.0000000
+                                                  --------------------
+
+                                               TABLE4 AGE OF THE FACULTY                                               8
+                                                          MALE
+
+                                    Obs    name                         dept    age
+
+                                     1     DR. SURESH KAMATH            CVE      44
+                                     2     DR. VIJAY ACHARYA            MEC      43
+                                     6     MR. RAVI SHETTY              BTE      35
+                                     7     MR. KIRAN NAYAK              CSE      29
+                                     8     MR. ARUN KINI                ECE      28
+
+                                                   The Jenner System                                                   9
+
+                                                         FEMALE
+
+                                    Obs    name                         dept    age
+
+                                      3    DR. MEENA PAI                CSE      42
+                                      4    DR. ASHA RAO                 BTE      40
+                                      5    DR. LATA BHAT                ECE      37
+                                      9    MS. DIVYA HEGDE              CVE      28
+                                     10    MS. NISHA RAI                MEC      26
+
+                                     TABLE5 DEPARTMENT WISE FACULTY EXPERIENCE LIST                                   10
+                                               BIOTECHNOLOGY ENGINEERING
+
+                                                                    total_    present_    past_
+                         Obs    name                         age      exp        exp       exp
+
+                          4     DR. ASHA RAO                  40      18         11          7
+                          6     MR. RAVI SHETTY               35      12          8          4
+
+                                                   The Jenner System                                                  11
+
+                                              COMPUTER SCIENCE ENGINEERING
+
+                                                                    total_    present_    past_
+                         Obs    name                         age      exp        exp       exp
+
+                          3     DR. MEENA PAI                 42      20         15          5
+                          7     MR. KIRAN NAYAK               29       8          3          5
+
+                                                   The Jenner System                                                  12
+
+
+                                                   CIVIL ENGINEERING
+
+                                                                    total_    present_    past_
+                         Obs    name                         age      exp        exp       exp
+
+                          1     DR. SURESH KAMATH             44      23         18          5
+                          9     MS. DIVYA HEGDE               28       6          1          5
+
+                                                   The Jenner System                                                  13
+
+
+
+                                       ELECTRONICS AND COMMUNICATION ENGINEERING
+
+                                                                    total_    present_    past_
+                         Obs    name                         age      exp        exp       exp
+
+                          5     DR. LATA BHAT                 37      14          9          5
+                          8     MR. ARUN KINI                 28       7          2          5
+
+                                                   The Jenner System                                                  14
+
+
+
+                                                 MECHANICAL ENGINEERING
+
+                                                                    total_    present_    past_
+                         Obs    name                         age      exp        exp       exp
+
+                           2    DR. VIJAY ACHARYA             43      21         16          5
+                          10    MS. NISHA RAI                 26       5          0          5
+
+                               TABLE6 SUMMARY STATISTICS TABLE FOR HEIGHT,WEIGHT AND AGE                              15
+
+       cadre                   Variable        N            Mean         Std Dev         Minimum         Maximum
+       ---------------------------------------------------------------------------------------------------------
+       Assistant_professor     height__cm_     4     166.0000000       5.8878406     160.0000000     172.0000000
+                               weight          4      61.0000000       9.3094934      52.0000000      70.0000000
+                               age             4      27.8306011       1.0902358      26.4918033      29.1393443
+
+       Associate_professor     height__cm_     2     170.0000000       7.0710678     165.0000000     175.0000000
+                               weight          2      66.0000000       8.4852814      60.0000000      72.0000000
+                               age             2      35.8522831       1.4410126      34.8333333      36.8712329
+
+       Professor               height__cm_     4     169.0000000      11.6045968     158.0000000     180.0000000
+                               weight          4      68.7500000      14.2214627      55.0000000      82.0000000
+                               age             4      42.1065199       1.9763402      39.5464481      44.3142077
+       ---------------------------------------------------------------------------------------------------------
+
+                                     TABLE7 FACULTY INCOME AND EXPENDITURE ACCOUNT                                    16
+
+                                                               annual_    annual_
+                           Obs    name                          income    expense    savings
+
+                             1    MS. NISHA RAI                 444000     240000     204000
+                             2    MS. DIVYA HEGDE               456000     252000     204000
+                             3    MR. ARUN KINI                 468000     288000     180000
+                             4    MR. KIRAN NAYAK               480000     264000     216000
+                             5    MR. RAVI SHETTY               576000     336000     240000
+                             6    DR. LATA BHAT                 624000     360000     264000
+                             7    DR. ASHA RAO                  660000     360000     300000
+                             8    DR. MEENA PAI                 720000     420000     300000
+                             9    DR. SURESH KAMATH             780000     480000     300000
+                            10    DR. VIJAY ACHARYA             816000     504000     312000
+
+                                           TABLE8 FACULTY CONTACT INFORMATION                                         17
+                                               BIOTECHNOLOGY ENGINEERING
+
+                                                                     college_          personal_
+                   Obs    name                          mobile_no    email_id          email_id
+
+                    1     DR. ASHA RAO                 9876500001    asha@nmamit.in    asha@mail.com
+                    2     MR. RAVI SHETTY              9876500002    ravi@nmamit.in    ravi@mail.com
+
+                                                   The Jenner System                                                  18
+
+                                              COMPUTER SCIENCE ENGINEERING
+
+                                                                    college_           personal_
+                  Obs    name                          mobile_no    email_id           email_id
+
+                   3     DR. MEENA PAI                9876500003    meena@nmamit.in    meena@mail.com
+                   4     MR. KIRAN NAYAK              9876500004    kiran@nmamit.in    kiran@mail.com
+
+                                                   The Jenner System                                                  19
+
+
+                                                   CIVIL ENGINEERING
+
+                                                                                       personal_
+                 Obs    name                          mobile_no    college_email_id    email_id
+
+                  5     DR. SURESH KAMATH            9876500006    suresh@nmamit.in    suresh@mail.com
+                  6     MS. DIVYA HEGDE              9876500005    divya@nmamit.in     divya@mail.com
+
+                                                   The Jenner System                                                  20
+
+
+
+                                       ELECTRONICS AND COMM UNICATION ENGINEERING
+
+                                                                     college_          personal_
+                   Obs    name                          mobile_no    email_id          email_id
+
+                    7     DR. LATA BHAT                9876500007    lata@nmamit.in    lata@mail.com
+                    8     MR. ARUN KINI                9876500008    arun@nmamit.in    arun@mail.com
+
+                                                   The Jenner System                                                  21
+
+
+
+
+                                                 MECHANICAL ENGINEERING
+
+                                                                    college_           personal_
+                  Obs    name                          mobile_no    email_id           email_id
+
+                    9    DR. VIJAY ACHARYA            9876500010    vijay@nmamit.in    vijay@mail.com
+                   10    MS. NISHA RAI                9876500009    nisha@nmamit.in    nisha@mail.com
+
