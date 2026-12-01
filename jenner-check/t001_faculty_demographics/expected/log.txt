@@ -1,0 +1,637 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* mock input standing in for the xlsx import */
+5          data bt_faculty;
+6          	infile datalines;
+7          	input staff_id name :$12. surname :$12. gender :$1. dept :$3. cadre :$20. qualification :$3.
+8          	      dob :date9. doj :date9. total_exp height__cm_ weight journals means_of_transport :$6.
+9          	      residence :$8. mobile_no college_email_id :$20. personal_email_id :$20.
+10         	      salary_monthly expense_per_month;
+11         	format dob doj date9.;
+12         	datalines;
+23         ;
+24         run;
+NOTE: DATA WORK.BT_FACULTY
+
+NOTE: Processing inline DATALINES (10 lines)
+
+NOTE: The data set WORK.BT_FACULTY has 10 observations and 20 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+25
+26         data faculty_demographic;
+27         	length name $25;
+28         	set bt_faculty;
+29         	gender=substr(gender, 1, 1);
+30         	Cadre=propcase(cadre);
+31         	if qualification="PHD"  /*ADDITION OF SALUATION ACCORDING TO QUALIFICATION*/
+32         	then
+33         		name=catX('', "DR.", name, surname);
+34
+35         	/*CATX FUNCTION USED TO CONCATENATE SALUTATION NAME AND SURNAME*/
+36         	else if qualification="PG" and gender="M" then
+37         		name=catx('', "MR.", name, surname);
+38         	else
+39         		name=catx('', "MS.", name, surname);
+40         	/*NAME IN UPPERCASE*/
+41         	name=upcase(name);
+42         	/*TO CALCULATE THE AGE OF THE FACULTY*/
+43         	age=yrdif(dob, today(), "age");
+44         	format age 2.;
+45         	*TO CALCULATE NUMBER OF YEARS WORKED IN PRESENT INSTITUTE*;
+46         	present_exp=yrdif(doj, today(), "age");
+47         	format present_exp 2.;
+48         	*TO CALCULATE NUMBER OF YEARS WORKED IN PAST INSTITUTE*;
+49         	past_exp=sum(total_exp, -present_exp);
+50         	format past_exp 2. name 25.;
+51         	*TO CALCULATE ANNUAL INCOME*;
+52         	annual_income=salary_monthly*12;
+53         	*TO CALCULATE ANNUAL EXPENSE*;
+54         	annual_expense=expense_per_month*12;
+55         	*TO CALCULATE ANNUAL SAVINGS*;
+56         	savings=sum(annual_income, -annual_expense);
+57         run;
+NOTE: DATA WORK.FACULTY_DEMOGRAPHIC
+
+
+NOTE: There were 10 observations read from the data set WORK.BT_FACULTY.
+NOTE: The data set WORK.FACULTY_DEMOGRAPHIC has 10 observations and 26 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+58
+59         ************************************************************************************************************;
+60         *QUESTION1*;
+61         /*SORTING THE OBSERVATION ACCORDING TO DEPARTMENT AND CADRE*/
+62         proc sort data=faculty_demographic out=faculty_sort;
+63         	by dept descending Cadre;
+64         run;
+NOTE: PROC SORT data=WORK.FACULTY_DEMOGRAPHIC
+
+NOTE: There were 10 observations read from the data set WORK.FACULTY_DEMOGRAPHIC.
+NOTE: The data set WORK.FACULTY_SORT has 10 observations and 26 variables.
+NOTE: PROC SORT statement used.
+65
+66         *************************************************************************************************************;
+67         *EXPORT THE RESULTS AS PDF FILES*;
+68         ods pdf file="bsas.pdf" startpage=yes style=sapphire
+69         	pdftoc=1;
+70         options nodate;
+WARNING: Style SAPPHIRE not found; ODS PDF uses its default style instead.
+71         ods noproctitle;
+72         **************************************************************************************************************;
+73
+74         /*DEPARTMENT WISE FACULTY LIST WITH STAFF ID, NAME,CADRE,QUALIFICATION ,DOJ AND
+75         EXPERIENCE SORTED ACCORDING TO CADRE*/
+76         TITLE1 color=dabr "NMAM INSTITUTE OF TECHNOLOGY";
+77         TITLE2 color=black bold height=4 "FACULTY DEMOGRAPHICS";
+78         TITLE3 color=dabr"TABLE1 DEPARTMENT WISE FACULTY LIST";
+79         TITLE4 color=darkgreen underlin=1"DEPT:BIOTECHNOLOGY ENGINEERING";
+80
+81         proc print data=faculty_sort label;
+82         	where dept="BTE";
+83         	var staff_id name cadre qualification doj total_exp;
+84         	label total_exp="experience(years)" doj="date of joining";
+85         run;
+NOTE: PROC PRINT data=WORK.FACULTY_SORT
+
+NOTE: PROC PRINT completed: 2 observations printed, 6 variables
+
+NOTE: There were 2 observations read from the data set WORK.FACULTY_SORT.
+      WHERE dept='BTE';
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+86
+87         TITLE;
+88         TITLE5 color=darkgreen underlin=1 "DEPT:COMPUTER SCIENCE ENGINEERING";
+89
+90         proc print data=faculty_sort label;
+91         	where dept="CSE";
+92         	var staff_id name cadre qualification doj total_exp;
+93         	label total_exp="experience(years)" doj="date of joining";
+94         run;
+NOTE: PROC PRINT data=WORK.FACULTY_SORT
+
+NOTE: PROC PRINT completed: 2 observations printed, 6 variables
+
+NOTE: There were 2 observations read from the data set WORK.FACULTY_SORT.
+      WHERE dept='CSE';
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+95
+96         TITLE;
+97         TITLE6 color=darkgreen underlin=1 "DEPT:CIVIL ENGINEERING";
+98
+99         proc print data=faculty_sort label;
+100        	where dept="CVE";
+101        	var staff_id name cadre qualification doj total_exp;
+102        	label total_exp="experience(years)" doj="date of joining";
+103        run;
+NOTE: PROC PRINT data=WORK.FACULTY_SORT
+
+NOTE: PROC PRINT completed: 2 observations printed, 6 variables
+
+NOTE: There were 2 observations read from the data set WORK.FACULTY_SORT.
+      WHERE dept='CVE';
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+104
+105        TITLE;
+106        TITLE7 color=darkgreen  underlin=1 "DEPT:ELECTRONICS AND COMMUNICATION ENGINEERING";
+107
+108        proc print data=faculty_sort label;
+109        	where dept="ECE";
+110        	var staff_id name cadre qualification doj total_exp;
+111        	label total_exp="experience(years)" doj="date of joining";
+112        run;
+NOTE: PROC PRINT data=WORK.FACULTY_SORT
+
+NOTE: PROC PRINT completed: 2 observations printed, 6 variables
+
+NOTE: There were 2 observations read from the data set WORK.FACULTY_SORT.
+      WHERE dept='ECE';
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+113
+114        TITLE;
+115        TITLE8 color=darkgreen underlin=1 "DEPT:MECHANICAL ENGINEERING";
+116
+117        proc print data=faculty_sort label;
+118        	where dept="MEC";
+119        	var staff_id name cadre qualification doj total_exp;
+120        	label total_exp="experience(years)" doj="date of joining";
+121        run;
+NOTE: PROC PRINT data=WORK.FACULTY_SORT
+
+NOTE: PROC PRINT completed: 2 observations printed, 6 variables
+
+NOTE: There were 2 observations read from the data set WORK.FACULTY_SORT.
+      WHERE dept='MEC';
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+122
+123        TITLE;
+124        ***************************************************************************************************;
+125
+126        /*QUESTION2*/
+127        /*PREPARATION OF SUMMARY STATISTICS TABLE*/
+128        TITLE1 color=black"TABLE2 SUMMARY STATISTICS OF FACULTY";
+129        TITLE2 color=darkgreen underlin=1"GENDER DISTRIBUTION";
+130
+131        PROC FREQ DATA=faculty_sort;
+132        	tables gender /nocum;
+133        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+134
+135        ods noproctitle;
+136        TITLE;
+137        ***************************************************************************************************;
+138
+139        /*QUESTION 3*/
+140        /* DEPARTMENT WISE PIE CHART FOR NUMBER OF FACULTY */
+141        proc template;
+142        	define statgraph SASStudio.Pie;
+143        		begingraph;
+144        		entrytitle "pie chart" / textattrs=(size=14);
+145        		entryfootnote halign=center "FIG-1 DEPT WISE FOR NUMBER OF FACULTY" /
+146        			textattrs=(size=12);
+147        		layout region;
+148        		piechart category=Dept / start=90 categorydirection=clockwise
+149        			datalabellocation=inside datalabelattrs=(size=7) dataskin=matte;
+150        		endlayout;
+151        		endgraph;
+152        	end;
+153        run;
+NOTE: STATGRAPH 'SASStudio.pie' has been saved to: SASUSER.TEMPLAT
+154
+155        ods graphics / reset width=5in height=4in imagemap;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (width=5in, height=4in, format=SVG).
+156
+157        proc sgrender template=SASStudio.Pie data=WORK.FACULTY_SORT;
+158        run;
+NOTE: PROC SGRENDER data=WORK.FACULTY_SORT template=SASStudio.pie
+
+NOTE: PROC SGRENDER output written to: ./ods_output/sasstudio.pie.svg
+159
+160        ods graphics / reset;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (format=SVG).
+161        ************************************************************************************************;
+162
+163        /*DEPARTMENT WISE CLUSTERED BAR CHART FOR CADRE DISTRIBUTION*/
+164        ods graphics / reset width=5in height=4in imagemap;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (width=5in, height=4in, format=SVG).
+165
+166        proc sgplot data=WORK.FACULTY_SORT;
+167        	title height=14pt "CLUSTERED BAR CHART";
+168        	footnote2 justify=center height=12pt
+169        		"FIG-2 DEPARTMENT WISE CADRE DISTRIBUTION";
+170        	vbar Dept / group=Cadre groupdisplay=cluster fillType=solid dataskin=sheen;
+171        	yaxis max=10 grid;
+172        	keylegend / location=inside;
+173        run;
+NOTE: PROC SGPLOT data=WORK.FACULTY_SORT
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+174
+175        ods graphics / reset;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (format=SVG).
+176        title;
+177        footnote2;
+178        ************************************************************************************************;
+179        *QUESTION 4*;
+180
+181        /*TO CALCULATE AVERAGE EXPERIENCE DEPARTMENT WISE*/;
+182        title1 color=BLACK"TABLE3 DEPARTMENT WISE AVERAGE EXPERIENCE OF FACULTY";
+183        ods noproctitle;
+184
+185        proc means data=faculty_sort mean nonobs;
+186        	var total_exp;
+187        	class dept;
+188        run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+189
+190        title;
+191        *************************************************************************************************;
+192        *QUESTION 5*;
+193
+194        /*TO SORT THE TABLE IN DECREASING ORDER OF AGE*/
+195        proc sort data=faculty_demographic out=faculty_age;
+196        	by descending age;
+197        run;
+NOTE: PROC SORT data=WORK.FACULTY_DEMOGRAPHIC
+
+NOTE: There were 10 observations read from the data set WORK.FACULTY_DEMOGRAPHIC.
+NOTE: The data set WORK.FACULTY_AGE has 10 observations and 26 variables.
+NOTE: PROC SORT statement used.
+198
+199        **************************************************************************************************;
+200
+201        /*TO PRINT THE TABLE WITH MALE FACULTY IN DECREASING ORDER OF AGE*/
+202        title1 color=black "TABLE4 AGE OF THE FACULTY";
+203        TITLE2 color=darkgreen underlin=1 "MALE";
+204
+205        proc print data=faculty_age;
+206        	WHERE GENDER="M";
+207        	var name dept age;
+208        run;
+NOTE: PROC PRINT data=WORK.FACULTY_AGE
+
+NOTE: PROC PRINT completed: 5 observations printed, 3 variables
+
+NOTE: There were 5 observations read from the data set WORK.FACULTY_AGE.
+      WHERE GENDER='M';
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+209
+210        TITLE;
+211        ************************************************************************************************;
+212
+213        /*TO PRINT THE TABLE WITH FEMALE FACULTY IN DECREASING ORDER OF AGE*/
+214        TITLE3 color=darkgreen underlin=1"FEMALE";
+215
+216        proc print data=faculty_age;
+217        	WHERE GENDER="F";
+218        	var name dept age;
+219        run;
+NOTE: PROC PRINT data=WORK.FACULTY_AGE
+
+NOTE: PROC PRINT completed: 5 observations printed, 3 variables
+
+NOTE: There were 5 observations read from the data set WORK.FACULTY_AGE.
+      WHERE GENDER='F';
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+220
+221        TITLE;
+222        ************************************************************************************************;
+223
+224        /*QUESTION 6*/
+225        /*TABLE SHOWING THE DEPARTMENT WISE EXPERIENCE DATA OF THE FACULTY SORTED ACCORDING TO
+226        DESCENDING ORDER OF AGE*/
+227        title1 COLOR=BLACK"TABLE5 DEPARTMENT WISE FACULTY EXPERIENCE LIST";
+228        TITLE2 COLOR=DARKGREEN UNDERLIN=1 "BIOTECHNOLOGY ENGINEERING";
+229
+230        proc print data=faculty_age;
+231        	where dept="BTE";
+232        	var name age total_exp present_exp past_exp;
+233        run;
+NOTE: PROC PRINT data=WORK.FACULTY_AGE
+
+NOTE: PROC PRINT completed: 2 observations printed, 5 variables
+
+NOTE: There were 2 observations read from the data set WORK.FACULTY_AGE.
+      WHERE dept='BTE';
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+234
+235        title;
+236        TITLE3 COLOR=DARKGREEN UNDERLIN=1 "COMPUTER SCIENCE ENGINEERING";
+237
+238        proc print data=faculty_age;
+239        	where dept="CSE";
+240        	var name age total_exp present_exp past_exp;
+241        run;
+NOTE: PROC PRINT data=WORK.FACULTY_AGE
+
+NOTE: PROC PRINT completed: 2 observations printed, 5 variables
+
+NOTE: There were 2 observations read from the data set WORK.FACULTY_AGE.
+      WHERE dept='CSE';
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+242
+243        title;
+244        TITLE4 COLOR=DARKGREEN UNDERLIN=1 "CIVIL ENGINEERING";
+245
+246        proc print data=faculty_age;
+247        	where dept="CVE";
+248        	var name age total_exp present_exp past_exp;
+249        run;
+NOTE: PROC PRINT data=WORK.FACULTY_AGE
+
+NOTE: PROC PRINT completed: 2 observations printed, 5 variables
+
+NOTE: There were 2 observations read from the data set WORK.FACULTY_AGE.
+      WHERE dept='CVE';
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+250
+251        title;
+252        TITLE5 COLOR=DARKGREEN UNDERLIN=1 "ELECTRONICS AND COMMUNICATION ENGINEERING";
+253
+254        proc print data=faculty_age;
+255        	where dept="ECE";
+256        	var name age total_exp present_exp past_exp;
+257        run;
+NOTE: PROC PRINT data=WORK.FACULTY_AGE
+
+NOTE: PROC PRINT completed: 2 observations printed, 5 variables
+
+NOTE: There were 2 observations read from the data set WORK.FACULTY_AGE.
+      WHERE dept='ECE';
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+258
+259        title;
+260        TITLE5 COLOR=DARKGREEN UNDERLIN=1 "MECHANICAL ENGINEERING";
+261
+262        proc print data=faculty_age;
+263        	where dept="MEC";
+264        	var name age total_exp present_exp past_exp;
+265        run;
+NOTE: PROC PRINT data=WORK.FACULTY_AGE
+
+NOTE: PROC PRINT completed: 2 observations printed, 5 variables
+
+NOTE: There were 2 observations read from the data set WORK.FACULTY_AGE.
+      WHERE dept='MEC';
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+266
+267        title;
+268        *************************************************************************************************;
+269        *QUESTION 7*;
+270        *PLOTTING DEPARTMENT WISE CLUSTERED BAR GRAPH FOR NUMBER OF JOURNALS PUBLISHED *;
+271        ods graphics / reset width=6.5in height=4.5in imagemap;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (width=6.5in, height=4.5in, format=SVG).
+272
+273        proc sgplot data=WORK.FACULTY_SORT;
+274        	title height=14pt "CLUSTERED BAR GRAPH FOR NUMBER OF JOURNALS PUBLISHED";
+275        	footnote2 justify=center height=12pt
+276        		"FIG3.DATA ILLUSTRATING THE NUMBER OF JOURNALS PUBLISHED ";
+277        	vbar Journals / group=Dept groupdisplay=cluster dataskin=sheen;
+278        	xaxis label="number of journals published" valuesrotate=vertical;
+279        	yaxis label="number of faculty";
+280        	keylegend / location=outside;
+281        run;
+NOTE: PROC SGPLOT data=WORK.FACULTY_SORT
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+282
+283        ods graphics / reset;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (format=SVG).
+284        title;
+285        footnote2;
+286        ***************************************************************************************************;
+287        *QUESTION 8*;
+288
+289        /* TO GENERATE THE SUMMARY STATISTICS FOR HEIGHT WEIGHT,AND AGE OF THE GIVEN DATA
+290        CADRE WISE*/
+291        title1 color=black"TABLE6 SUMMARY STATISTICS TABLE FOR HEIGHT,WEIGHT AND AGE";
+292
+293        proc means data=faculty_sort nonobs ;
+294        	var height__cm_ weight age;
+295        	class cadre;
+296        run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+297
+298        title;
+299        **************************************************************************************************;
+300        *QUESTION 9*;
+301
+302        /*TO PRINT FACULTY INCOME AND EXPENDITURE ACCOUNT IN
+303        INCREASING ORDER OF INCOME*/
+304        *TO SORT THE DATA IN INCREASING ORDER OF ANNUAL INCOME*;
+305
+306        proc sort data=faculty_demographic out=faculty_income;
+307        	by annual_income;
+308        run;
+NOTE: PROC SORT data=WORK.FACULTY_DEMOGRAPHIC
+
+NOTE: There were 10 observations read from the data set WORK.FACULTY_DEMOGRAPHIC.
+NOTE: The data set WORK.FACULTY_INCOME has 10 observations and 26 variables.
+NOTE: PROC SORT statement used.
+309
+310        *TO GENERATE OUTPUT TABLE*;
+311        title color=black "TABLE7 FACULTY INCOME AND EXPENDITURE ACCOUNT";
+312
+313        proc print data=faculty_income;
+314        	var name annual_income annual_expense savings;
+315        run;
+NOTE: PROC PRINT data=WORK.FACULTY_INCOME
+
+NOTE: PROC PRINT completed: 10 observations printed, 4 variables
+
+NOTE: There were 10 observations read from the data set WORK.FACULTY_INCOME.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+316
+317        title;
+318        ************************************************************************************************;
+319        *QUESTION 10*;
+320        */PLOTTING BAR GRAPH FOR ANNUAL SAVINGS*/;
+321        ods graphics / reset width=6.4in height=4in imagemap;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (width=6.4in, height=4in, format=SVG).
+322
+323        proc sgplot data=WORK.FACULTY_SORT;
+324        	title height=14pt "BAR CHART";
+325        	footnote2 justify=CENTER height=15pt
+326        		"FIG-4 BAR GRAPH DEPICTING ANNUAL SAVINGS DATA";
+327        	vbar savings / fillattrs=(color=CXf79e9e) dataskin=sheen;
+328        	xaxis valuesrotate=vertical;
+329        	yaxis max=8 grid label="number of faculties";
+330        run;
+NOTE: PROC SGPLOT data=WORK.FACULTY_SORT
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+331
+332        ods graphics / reset;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (format=SVG).
+333        title;
+334        footnote2;
+335        *****************************************************************************************
+336        QUESTION 11;
+337
+338        /* TO PRINT FACULTY CONTACT INFORMATION DEPARTMENT WISE SORTED
+339        IN DESCENDING OF CADRE*/
+340        title1 color=black"TABLE8 FACULTY CONTACT INFORMATION";
+341        title2 color=darkgreen  underlin=1"BIOTECHNOLOGY ENGINEERING";
+342
+343        proc print data=faculty_sort;
+344        	where dept="BTE";
+345        	var name mobile_no college_email_id personal_email_id;
+346        run;
+NOTE: PROC PRINT data=WORK.FACULTY_SORT
+
+NOTE: PROC PRINT completed: 2 observations printed, 4 variables
+
+NOTE: There were 2 observations read from the data set WORK.FACULTY_SORT.
+      WHERE dept='BTE';
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+347
+348        title;
+349        title3 color=darkgreen underlin=1 "COMPUTER SCIENCE ENGINEERING";
+350
+351        proc print data=faculty_sort;
+352        	where dept="CSE";
+353        	var name mobile_no college_email_id personal_email_id;
+354        run;
+NOTE: PROC PRINT data=WORK.FACULTY_SORT
+
+NOTE: PROC PRINT completed: 2 observations printed, 4 variables
+
+NOTE: There were 2 observations read from the data set WORK.FACULTY_SORT.
+      WHERE dept='CSE';
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+355
+356        title;
+357        title4 color=darkgreen underlin=1 "CIVIL ENGINEERING";
+358
+359        proc print data=faculty_sort;
+360        	where dept="CVE";
+361        	var name mobile_no college_email_id personal_email_id;
+362        run;
+NOTE: PROC PRINT data=WORK.FACULTY_SORT
+
+NOTE: PROC PRINT completed: 2 observations printed, 4 variables
+
+NOTE: There were 2 observations read from the data set WORK.FACULTY_SORT.
+      WHERE dept='CVE';
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+363
+364        title;
+365        title5 color=darkgreen underlin=1  "ELECTRONICS AND COMM UNICATION ENGINEERING";
+366
+367        proc print data=faculty_sort;
+368        	where dept="ECE";
+369        	var name mobile_no college_email_id personal_email_id;
+370        run;
+NOTE: PROC PRINT data=WORK.FACULTY_SORT
+
+NOTE: PROC PRINT completed: 2 observations printed, 4 variables
+
+NOTE: There were 2 observations read from the data set WORK.FACULTY_SORT.
+      WHERE dept='ECE';
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+371
+372        title;
+373        title6 color=darkgreen underlin=1 "MECHANICAL ENGINEERING";
+374
+375        proc print data=faculty_sort;
+376        	where dept="MEC";
+377        	var name mobile_no college_email_id personal_email_id;
+378        run;
+NOTE: PROC PRINT data=WORK.FACULTY_SORT
+
+NOTE: PROC PRINT completed: 2 observations printed, 4 variables
+
+NOTE: There were 2 observations read from the data set WORK.FACULTY_SORT.
+      WHERE dept='MEC';
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+379
+380        title;
+381        ******************************************************************************************;
+382        *****;
+383        *QUESTION 13*;
+384        *PLOTTING LINE CHART FOR RESIDENCE DATA*;
+385        ods graphics / reset width=5.4in height=4.5in imagemap;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (width=5.4in, height=4.5in, format=SVG).
+386
+387        proc sgplot data=WORK.FACULTY_SORT;
+388        	title height=13pt "LINE CHART";
+389        	footnote2 justify=CENTER height=12pt "FIG-6 RESIDENCE DATA";
+390        	vline Residence / group=Gender datalabel lineattrs=(thickness=2);
+391        	yaxis grid label="number of faculty";
+392        run;
+NOTE: PROC SGPLOT data=WORK.FACULTY_SORT
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+393
+394        ods graphics / reset;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (format=SVG).
+395        title;
+396        footnote2;
+397        *************************************************************************************************************************;
+398        ods pdf close;
+NOTE: ODS PDF: rendering images at 150 DPI.
+NOTE: ODS PDF: wrote report to /tmp/work/r_6148b10423c84fe98d54463458bd0ddd/bsas.pdf.
+399        *************************************************************************************************************************;

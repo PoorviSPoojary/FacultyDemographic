@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_faculty_demographics",
+  "source_file": "BSAS project/FacultyDemographic/PROJECT.sas",
+  "source_blob_sha": "ba3a7113b12539a8624db612d01783f53305f447",
+  "source_commit": "39b72a531105865c75b481f02c186355f17f86a1",
+  "notes": "Faculty demographics report; xlsx import replaced by a 10-row inline datalines table with the same columns, ODS PDF path made relative, question 12 pie chart omitted; all other steps unchanged."
+}
